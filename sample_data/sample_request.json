@@ -1,0 +1,715 @@
+{
+  "compartments": [
+    {
+      "id": "XB-01-01",
+      "species": "杉木",
+      "age": 34,
+      "area_ha": 9.0,
+      "volume_m3": 2779.7,
+      "slope_deg": 27.2,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-02-01",
+        "XB-01-02"
+      ]
+    },
+    {
+      "id": "XB-01-02",
+      "species": "阔叶树",
+      "age": 44,
+      "area_ha": 5.5,
+      "volume_m3": 1270.9,
+      "slope_deg": 31.7,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-02-02",
+        "XB-01-01",
+        "XB-01-03"
+      ]
+    },
+    {
+      "id": "XB-01-03",
+      "species": "阔叶树",
+      "age": 48,
+      "area_ha": 11.6,
+      "volume_m3": 2533.4,
+      "slope_deg": 29.3,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-02-03",
+        "XB-01-02",
+        "XB-01-04"
+      ]
+    },
+    {
+      "id": "XB-01-04",
+      "species": "杉木",
+      "age": 35,
+      "area_ha": 7.1,
+      "volume_m3": 2194.9,
+      "slope_deg": 13.5,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-02-04",
+        "XB-01-03",
+        "XB-01-05"
+      ]
+    },
+    {
+      "id": "XB-01-05",
+      "species": "马尾松",
+      "age": 14,
+      "area_ha": 4.3,
+      "volume_m3": 290.9,
+      "slope_deg": 9.4,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-02-05",
+        "XB-01-04",
+        "XB-01-06"
+      ]
+    },
+    {
+      "id": "XB-01-06",
+      "species": "阔叶树",
+      "age": 41,
+      "area_ha": 10.8,
+      "volume_m3": 2457.9,
+      "slope_deg": 16.3,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-02-06",
+        "XB-01-05",
+        "XB-01-07"
+      ]
+    },
+    {
+      "id": "XB-01-07",
+      "species": "桉树",
+      "age": 3,
+      "area_ha": 7.8,
+      "volume_m3": 673.5,
+      "slope_deg": 7.6,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-02-07",
+        "XB-01-06",
+        "XB-01-08"
+      ]
+    },
+    {
+      "id": "XB-01-08",
+      "species": "杉木",
+      "age": 37,
+      "area_ha": 5.9,
+      "volume_m3": 1639.1,
+      "slope_deg": 6.9,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-02-08",
+        "XB-01-07"
+      ]
+    },
+    {
+      "id": "XB-02-01",
+      "species": "杉木",
+      "age": 20,
+      "area_ha": 5.1,
+      "volume_m3": 1070.1,
+      "slope_deg": 31.7,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-01-01",
+        "XB-03-01",
+        "XB-02-02"
+      ]
+    },
+    {
+      "id": "XB-02-02",
+      "species": "马尾松",
+      "age": 45,
+      "area_ha": 7.0,
+      "volume_m3": 1822.2,
+      "slope_deg": 28.7,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-01-02",
+        "XB-03-02",
+        "XB-02-01",
+        "XB-02-03"
+      ]
+    },
+    {
+      "id": "XB-02-03",
+      "species": "桉树",
+      "age": 9,
+      "area_ha": 5.8,
+      "volume_m3": 1193.1,
+      "slope_deg": 34.7,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-01-03",
+        "XB-03-03",
+        "XB-02-02",
+        "XB-02-04"
+      ]
+    },
+    {
+      "id": "XB-02-04",
+      "species": "桉树",
+      "age": 10,
+      "area_ha": 7.8,
+      "volume_m3": 1731.9,
+      "slope_deg": 7.8,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-01-04",
+        "XB-03-04",
+        "XB-02-03",
+        "XB-02-05"
+      ]
+    },
+    {
+      "id": "XB-02-05",
+      "species": "杉木",
+      "age": 22,
+      "area_ha": 11.7,
+      "volume_m3": 2485.2,
+      "slope_deg": 13.3,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-01-05",
+        "XB-03-05",
+        "XB-02-04",
+        "XB-02-06"
+      ]
+    },
+    {
+      "id": "XB-02-06",
+      "species": "马尾松",
+      "age": 25,
+      "area_ha": 6.5,
+      "volume_m3": 813.9,
+      "slope_deg": 11.2,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-01-06",
+        "XB-03-06",
+        "XB-02-05",
+        "XB-02-07"
+      ]
+    },
+    {
+      "id": "XB-02-07",
+      "species": "阔叶树",
+      "age": 57,
+      "area_ha": 10.6,
+      "volume_m3": 2500.6,
+      "slope_deg": 17.2,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-01-07",
+        "XB-03-07",
+        "XB-02-06",
+        "XB-02-08"
+      ]
+    },
+    {
+      "id": "XB-02-08",
+      "species": "桉树",
+      "age": 4,
+      "area_ha": 7.3,
+      "volume_m3": 934.3,
+      "slope_deg": 11.5,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-01-08",
+        "XB-03-08",
+        "XB-02-07"
+      ]
+    },
+    {
+      "id": "XB-03-01",
+      "species": "杉木",
+      "age": 23,
+      "area_ha": 7.4,
+      "volume_m3": 1519.7,
+      "slope_deg": 19.4,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-02-01",
+        "XB-04-01",
+        "XB-03-02"
+      ]
+    },
+    {
+      "id": "XB-03-02",
+      "species": "马尾松",
+      "age": 46,
+      "area_ha": 4.8,
+      "volume_m3": 1393.4,
+      "slope_deg": 9.1,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-02-02",
+        "XB-04-02",
+        "XB-03-01",
+        "XB-03-03"
+      ]
+    },
+    {
+      "id": "XB-03-03",
+      "species": "桉树",
+      "age": 4,
+      "area_ha": 6.2,
+      "volume_m3": 672.1,
+      "slope_deg": 10.4,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-02-03",
+        "XB-04-03",
+        "XB-03-02",
+        "XB-03-04"
+      ]
+    },
+    {
+      "id": "XB-03-04",
+      "species": "杉木",
+      "age": 13,
+      "area_ha": 9.2,
+      "volume_m3": 1201.6,
+      "slope_deg": 23.8,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-02-04",
+        "XB-04-04",
+        "XB-03-03",
+        "XB-03-05"
+      ]
+    },
+    {
+      "id": "XB-03-05",
+      "species": "杉木",
+      "age": 35,
+      "area_ha": 7.1,
+      "volume_m3": 1697.5,
+      "slope_deg": 6.0,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-02-05",
+        "XB-04-05",
+        "XB-03-04",
+        "XB-03-06"
+      ]
+    },
+    {
+      "id": "XB-03-06",
+      "species": "马尾松",
+      "age": 42,
+      "area_ha": 8.9,
+      "volume_m3": 1733.1,
+      "slope_deg": 8.1,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-02-06",
+        "XB-04-06",
+        "XB-03-05",
+        "XB-03-07"
+      ]
+    },
+    {
+      "id": "XB-03-07",
+      "species": "桉树",
+      "age": 9,
+      "area_ha": 6.9,
+      "volume_m3": 1149.7,
+      "slope_deg": 16.4,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-02-07",
+        "XB-04-07",
+        "XB-03-06",
+        "XB-03-08"
+      ]
+    },
+    {
+      "id": "XB-03-08",
+      "species": "杉木",
+      "age": 9,
+      "area_ha": 6.7,
+      "volume_m3": 365.2,
+      "slope_deg": 22.6,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-02-08",
+        "XB-04-08",
+        "XB-03-07"
+      ]
+    },
+    {
+      "id": "XB-04-01",
+      "species": "杉木",
+      "age": 28,
+      "area_ha": 9.7,
+      "volume_m3": 2793.3,
+      "slope_deg": 16.3,
+      "is_water_protection": true,
+      "neighbors": [
+        "XB-03-01",
+        "XB-05-01",
+        "XB-04-02"
+      ]
+    },
+    {
+      "id": "XB-04-02",
+      "species": "马尾松",
+      "age": 10,
+      "area_ha": 5.2,
+      "volume_m3": 236.1,
+      "slope_deg": 18.5,
+      "is_water_protection": true,
+      "neighbors": [
+        "XB-03-02",
+        "XB-05-02",
+        "XB-04-01",
+        "XB-04-03"
+      ]
+    },
+    {
+      "id": "XB-04-03",
+      "species": "阔叶树",
+      "age": 38,
+      "area_ha": 10.3,
+      "volume_m3": 2161.1,
+      "slope_deg": 14.5,
+      "is_water_protection": true,
+      "neighbors": [
+        "XB-03-03",
+        "XB-05-03",
+        "XB-04-02",
+        "XB-04-04"
+      ]
+    },
+    {
+      "id": "XB-04-04",
+      "species": "桉树",
+      "age": 9,
+      "area_ha": 11.6,
+      "volume_m3": 2462.6,
+      "slope_deg": 14.6,
+      "is_water_protection": true,
+      "neighbors": [
+        "XB-03-04",
+        "XB-05-04",
+        "XB-04-03",
+        "XB-04-05"
+      ]
+    },
+    {
+      "id": "XB-04-05",
+      "species": "杉木",
+      "age": 27,
+      "area_ha": 10.4,
+      "volume_m3": 2137.4,
+      "slope_deg": 13.2,
+      "is_water_protection": true,
+      "neighbors": [
+        "XB-03-05",
+        "XB-05-05",
+        "XB-04-04",
+        "XB-04-06"
+      ]
+    },
+    {
+      "id": "XB-04-06",
+      "species": "马尾松",
+      "age": 40,
+      "area_ha": 10.5,
+      "volume_m3": 2991.3,
+      "slope_deg": 19.6,
+      "is_water_protection": true,
+      "neighbors": [
+        "XB-03-06",
+        "XB-05-06",
+        "XB-04-05",
+        "XB-04-07"
+      ]
+    },
+    {
+      "id": "XB-04-07",
+      "species": "阔叶树",
+      "age": 26,
+      "area_ha": 9.5,
+      "volume_m3": 1121.7,
+      "slope_deg": 13.8,
+      "is_water_protection": true,
+      "neighbors": [
+        "XB-03-07",
+        "XB-05-07",
+        "XB-04-06",
+        "XB-04-08"
+      ]
+    },
+    {
+      "id": "XB-04-08",
+      "species": "桉树",
+      "age": 2,
+      "area_ha": 4.5,
+      "volume_m3": 180.5,
+      "slope_deg": 17.7,
+      "is_water_protection": true,
+      "neighbors": [
+        "XB-03-08",
+        "XB-05-08",
+        "XB-04-07"
+      ]
+    },
+    {
+      "id": "XB-05-01",
+      "species": "马尾松",
+      "age": 29,
+      "area_ha": 8.5,
+      "volume_m3": 1340.1,
+      "slope_deg": 14.0,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-04-01",
+        "XB-06-01",
+        "XB-05-02"
+      ]
+    },
+    {
+      "id": "XB-05-02",
+      "species": "马尾松",
+      "age": 35,
+      "area_ha": 8.8,
+      "volume_m3": 1998.3,
+      "slope_deg": 23.4,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-04-02",
+        "XB-06-02",
+        "XB-05-01",
+        "XB-05-03"
+      ]
+    },
+    {
+      "id": "XB-05-03",
+      "species": "桉树",
+      "age": 8,
+      "area_ha": 9.5,
+      "volume_m3": 1687.8,
+      "slope_deg": 20.1,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-04-03",
+        "XB-06-03",
+        "XB-05-02",
+        "XB-05-04"
+      ]
+    },
+    {
+      "id": "XB-05-04",
+      "species": "杉木",
+      "age": 20,
+      "area_ha": 6.5,
+      "volume_m3": 1430.0,
+      "slope_deg": 15.6,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-04-04",
+        "XB-06-04",
+        "XB-05-03",
+        "XB-05-05"
+      ]
+    },
+    {
+      "id": "XB-05-05",
+      "species": "杉木",
+      "age": 10,
+      "area_ha": 11.1,
+      "volume_m3": 980.4,
+      "slope_deg": 22.5,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-04-05",
+        "XB-06-05",
+        "XB-05-04",
+        "XB-05-06"
+      ]
+    },
+    {
+      "id": "XB-05-06",
+      "species": "阔叶树",
+      "age": 18,
+      "area_ha": 9.1,
+      "volume_m3": 652.0,
+      "slope_deg": 8.0,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-04-06",
+        "XB-06-06",
+        "XB-05-05",
+        "XB-05-07"
+      ]
+    },
+    {
+      "id": "XB-05-07",
+      "species": "桉树",
+      "age": 10,
+      "area_ha": 11.6,
+      "volume_m3": 2408.8,
+      "slope_deg": 22.5,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-04-07",
+        "XB-06-07",
+        "XB-05-06",
+        "XB-05-08"
+      ]
+    },
+    {
+      "id": "XB-05-08",
+      "species": "杉木",
+      "age": 16,
+      "area_ha": 7.4,
+      "volume_m3": 1292.0,
+      "slope_deg": 19.7,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-04-08",
+        "XB-06-08",
+        "XB-05-07"
+      ]
+    },
+    {
+      "id": "XB-06-01",
+      "species": "马尾松",
+      "age": 10,
+      "area_ha": 10.9,
+      "volume_m3": 564.5,
+      "slope_deg": 12.7,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-05-01",
+        "XB-06-02"
+      ]
+    },
+    {
+      "id": "XB-06-02",
+      "species": "马尾松",
+      "age": 22,
+      "area_ha": 8.0,
+      "volume_m3": 868.2,
+      "slope_deg": 16.8,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-05-02",
+        "XB-06-01",
+        "XB-06-03"
+      ]
+    },
+    {
+      "id": "XB-06-03",
+      "species": "桉树",
+      "age": 5,
+      "area_ha": 4.4,
+      "volume_m3": 676.7,
+      "slope_deg": 17.7,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-05-03",
+        "XB-06-02",
+        "XB-06-04"
+      ]
+    },
+    {
+      "id": "XB-06-04",
+      "species": "桉树",
+      "age": 9,
+      "area_ha": 8.8,
+      "volume_m3": 1651.9,
+      "slope_deg": 10.4,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-05-04",
+        "XB-06-03",
+        "XB-06-05"
+      ]
+    },
+    {
+      "id": "XB-06-05",
+      "species": "马尾松",
+      "age": 14,
+      "area_ha": 9.5,
+      "volume_m3": 664.9,
+      "slope_deg": 8.9,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-05-05",
+        "XB-06-04",
+        "XB-06-06"
+      ]
+    },
+    {
+      "id": "XB-06-06",
+      "species": "阔叶树",
+      "age": 10,
+      "area_ha": 6.2,
+      "volume_m3": 176.4,
+      "slope_deg": 11.7,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-05-06",
+        "XB-06-05",
+        "XB-06-07"
+      ]
+    },
+    {
+      "id": "XB-06-07",
+      "species": "阔叶树",
+      "age": 14,
+      "area_ha": 10.1,
+      "volume_m3": 379.5,
+      "slope_deg": 16.8,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-05-07",
+        "XB-06-06",
+        "XB-06-08"
+      ]
+    },
+    {
+      "id": "XB-06-08",
+      "species": "桉树",
+      "age": 2,
+      "area_ha": 7.3,
+      "volume_m3": 412.6,
+      "slope_deg": 18.6,
+      "is_water_protection": false,
+      "neighbors": [
+        "XB-05-08",
+        "XB-06-07"
+      ]
+    }
+  ],
+  "settings": {
+    "horizon_years": 10,
+    "annual_quota_m3": 5600.0,
+    "steep_slope_deg": 25.0,
+    "greenup_years": 4,
+    "revenue_weight": 0.5,
+    "stability_tolerance": null,
+    "restarts": 3,
+    "rng_seed": 20261205
+  },
+  "_meta": {
+    "rows": 6,
+    "cols": 8,
+    "compartment_count": 48,
+    "total_volume_m3": 67392.0,
+    "water_protection_count": 8,
+    "steep_count": 6,
+    "clearcut_eligible_count": 34
+  }
+}

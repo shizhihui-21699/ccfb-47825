@@ -16,3 +16,17 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+
+# Python
+*.py[cod]
+.pytest_cache/
+
+# .NET 构建产物
+bin/
+obj/
+*.user
+artifacts/
+TestResults/
+
+# 本地运行日志
+*.log

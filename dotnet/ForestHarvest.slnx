@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ForestHarvestService.Tests/ForestHarvestService.Tests.csproj" />
+  <Project Path="ForestHarvestService/ForestHarvestService.csproj" />
+</Solution>

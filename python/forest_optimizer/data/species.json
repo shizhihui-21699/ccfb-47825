@@ -1,0 +1,34 @@
+[
+  {
+    "species": "杉木",
+    "rotation_age": 26,
+    "maturity_age": 26,
+    "thinning_min_age": 12,
+    "price_yuan_per_m3": 1150,
+    "growth": { "theta_m3_per_ha": 330.0, "k": 0.075, "p": 2.2 }
+  },
+  {
+    "species": "马尾松",
+    "rotation_age": 31,
+    "maturity_age": 31,
+    "thinning_min_age": 15,
+    "price_yuan_per_m3": 1050,
+    "growth": { "theta_m3_per_ha": 300.0, "k": 0.060, "p": 2.4 }
+  },
+  {
+    "species": "阔叶树",
+    "rotation_age": 41,
+    "maturity_age": 41,
+    "thinning_min_age": 18,
+    "price_yuan_per_m3": 1350,
+    "growth": { "theta_m3_per_ha": 280.0, "k": 0.050, "p": 2.6 }
+  },
+  {
+    "species": "桉树",
+    "rotation_age": 7,
+    "maturity_age": 7,
+    "thinning_min_age": 4,
+    "price_yuan_per_m3": 850,
+    "growth": { "theta_m3_per_ha": 220.0, "k": 0.300, "p": 1.8 }
+  }
+]
