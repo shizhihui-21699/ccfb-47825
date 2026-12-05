@@ -1,0 +1,448 @@
+{
+  "farm_name": "青川林场（虚构演示数据）",
+  "base_year": 2026,
+  "horizon_years": 10,
+  "annual_quota_m3": 11000.0,
+  "steep_slope_deg": 25.0,
+  "min_stock_ratio": 0.0,
+  "min_total_harvest_ratio": 0.5,
+  "pareto_points": 7,
+  "solver_time_limit_s": 30.0,
+  "species": {
+    "杉木": {
+      "key": "杉木",
+      "name": "杉木（人工用材林）",
+      "main_age": 26,
+      "closure_years": 5,
+      "mai_peak": 11.0,
+      "price_clearcut": 1150,
+      "price_selective": 980,
+      "price_thinning": 520,
+      "cost_logging_clearcut": 165,
+      "cost_logging_selective": 225,
+      "cost_logging_thinning": 145,
+      "regen_cost_per_ha": 2600
+    },
+    "马尾松": {
+      "key": "马尾松",
+      "name": "马尾松（人工/天然）",
+      "main_age": 31,
+      "closure_years": 6,
+      "mai_peak": 8.6,
+      "price_clearcut": 920,
+      "price_selective": 790,
+      "price_thinning": 430,
+      "cost_logging_clearcut": 175,
+      "cost_logging_selective": 235,
+      "cost_logging_thinning": 150,
+      "regen_cost_per_ha": 2200
+    },
+    "栎类": {
+      "key": "栎类",
+      "name": "栎类（天然阔叶）",
+      "main_age": 41,
+      "closure_years": 8,
+      "mai_peak": 5.2,
+      "price_clearcut": 780,
+      "price_selective": 720,
+      "price_thinning": 380,
+      "cost_logging_clearcut": 200,
+      "cost_logging_selective": 250,
+      "cost_logging_thinning": 160,
+      "regen_cost_per_ha": 1800
+    }
+  },
+  "stands": [
+    {
+      "id": "XB-01",
+      "name": "青川林场XB-01号小班（陡坡地）",
+      "species": "马尾松",
+      "age": 20,
+      "area_ha": 43.8,
+      "volume_m3": 5625.3,
+      "slope_deg": 29.2,
+      "water_protection": false,
+      "adjacent": [
+        "XB-02",
+        "XB-07"
+      ]
+    },
+    {
+      "id": "XB-02",
+      "name": "青川林场XB-02号小班（陡坡地）",
+      "species": "栎类",
+      "age": 45,
+      "area_ha": 31.2,
+      "volume_m3": 4132.5,
+      "slope_deg": 30.8,
+      "water_protection": false,
+      "adjacent": [
+        "XB-01",
+        "XB-03",
+        "XB-08"
+      ]
+    },
+    {
+      "id": "XB-03",
+      "name": "青川林场XB-03号小班（陡坡地）",
+      "species": "栎类",
+      "age": 26,
+      "area_ha": 35.0,
+      "volume_m3": 3424.4,
+      "slope_deg": 32.8,
+      "water_protection": false,
+      "adjacent": [
+        "XB-02",
+        "XB-04",
+        "XB-08",
+        "XB-09"
+      ]
+    },
+    {
+      "id": "XB-04",
+      "name": "青川林场XB-04号小班（陡坡地）",
+      "species": "马尾松",
+      "age": 25,
+      "area_ha": 48.7,
+      "volume_m3": 7890.2,
+      "slope_deg": 33.8,
+      "water_protection": false,
+      "adjacent": [
+        "XB-03",
+        "XB-05",
+        "XB-10"
+      ]
+    },
+    {
+      "id": "XB-05",
+      "name": "青川林场XB-05号小班（一般用材林地）",
+      "species": "杉木",
+      "age": 12,
+      "area_ha": 31.5,
+      "volume_m3": 3325.9,
+      "slope_deg": 19.5,
+      "water_protection": false,
+      "adjacent": [
+        "XB-04",
+        "XB-06",
+        "XB-11"
+      ]
+    },
+    {
+      "id": "XB-06",
+      "name": "青川林场XB-06号小班（一般用材林地）",
+      "species": "杉木",
+      "age": 19,
+      "area_ha": 31.2,
+      "volume_m3": 5457.5,
+      "slope_deg": 14.4,
+      "water_protection": false,
+      "adjacent": [
+        "XB-05",
+        "XB-12"
+      ]
+    },
+    {
+      "id": "XB-07",
+      "name": "青川林场XB-07号小班（陡坡地）",
+      "species": "马尾松",
+      "age": 19,
+      "area_ha": 39.8,
+      "volume_m3": 5265.8,
+      "slope_deg": 36.9,
+      "water_protection": false,
+      "adjacent": [
+        "XB-01",
+        "XB-08",
+        "XB-13"
+      ]
+    },
+    {
+      "id": "XB-08",
+      "name": "青川林场XB-08号小班（一般用材林地）",
+      "species": "马尾松",
+      "age": 34,
+      "area_ha": 35.5,
+      "volume_m3": 6126.4,
+      "slope_deg": 14.7,
+      "water_protection": false,
+      "adjacent": [
+        "XB-02",
+        "XB-03",
+        "XB-07",
+        "XB-09",
+        "XB-14"
+      ]
+    },
+    {
+      "id": "XB-09",
+      "name": "青川林场XB-09号小班（一般用材林地）",
+      "species": "栎类",
+      "age": 41,
+      "area_ha": 51.5,
+      "volume_m3": 7002.7,
+      "slope_deg": 21.2,
+      "water_protection": false,
+      "adjacent": [
+        "XB-03",
+        "XB-08",
+        "XB-10",
+        "XB-15"
+      ]
+    },
+    {
+      "id": "XB-10",
+      "name": "青川林场XB-10号小班（一般用材林地）",
+      "species": "杉木",
+      "age": 17,
+      "area_ha": 45.9,
+      "volume_m3": 6418.5,
+      "slope_deg": 17.9,
+      "water_protection": false,
+      "adjacent": [
+        "XB-04",
+        "XB-09",
+        "XB-11",
+        "XB-15",
+        "XB-16"
+      ]
+    },
+    {
+      "id": "XB-11",
+      "name": "青川林场XB-11号小班（一般用材林地）",
+      "species": "栎类",
+      "age": 34,
+      "area_ha": 28.1,
+      "volume_m3": 3352.8,
+      "slope_deg": 12.1,
+      "water_protection": false,
+      "adjacent": [
+        "XB-05",
+        "XB-10",
+        "XB-12",
+        "XB-17"
+      ]
+    },
+    {
+      "id": "XB-12",
+      "name": "青川林场XB-12号小班（一般用材林地）",
+      "species": "杉木",
+      "age": 8,
+      "area_ha": 23.1,
+      "volume_m3": 1501.2,
+      "slope_deg": 18.0,
+      "water_protection": false,
+      "adjacent": [
+        "XB-06",
+        "XB-11",
+        "XB-18"
+      ]
+    },
+    {
+      "id": "XB-13",
+      "name": "青川林场XB-13号小班（一般用材林地）",
+      "species": "杉木",
+      "age": 17,
+      "area_ha": 29.1,
+      "volume_m3": 4478.8,
+      "slope_deg": 11.7,
+      "water_protection": false,
+      "adjacent": [
+        "XB-07",
+        "XB-14",
+        "XB-19"
+      ]
+    },
+    {
+      "id": "XB-14",
+      "name": "青川林场XB-14号小班（一般用材林地）",
+      "species": "马尾松",
+      "age": 34,
+      "area_ha": 49.7,
+      "volume_m3": 7814.4,
+      "slope_deg": 6.8,
+      "water_protection": false,
+      "adjacent": [
+        "XB-08",
+        "XB-13",
+        "XB-15",
+        "XB-20"
+      ]
+    },
+    {
+      "id": "XB-15",
+      "name": "青川林场XB-15号小班（一般用材林地）",
+      "species": "栎类",
+      "age": 38,
+      "area_ha": 18.3,
+      "volume_m3": 2347.8,
+      "slope_deg": 18.2,
+      "water_protection": false,
+      "adjacent": [
+        "XB-09",
+        "XB-10",
+        "XB-14",
+        "XB-16",
+        "XB-21"
+      ]
+    },
+    {
+      "id": "XB-16",
+      "name": "青川林场XB-16号小班（一般用材林地）",
+      "species": "杉木",
+      "age": 21,
+      "area_ha": 45.7,
+      "volume_m3": 8761.6,
+      "slope_deg": 11.4,
+      "water_protection": false,
+      "adjacent": [
+        "XB-10",
+        "XB-15",
+        "XB-17",
+        "XB-22"
+      ]
+    },
+    {
+      "id": "XB-17",
+      "name": "青川林场XB-17号小班（一般用材林地）",
+      "species": "杉木",
+      "age": 18,
+      "area_ha": 26.1,
+      "volume_m3": 4277.9,
+      "slope_deg": 6.2,
+      "water_protection": false,
+      "adjacent": [
+        "XB-11",
+        "XB-16",
+        "XB-18",
+        "XB-23"
+      ]
+    },
+    {
+      "id": "XB-18",
+      "name": "青川林场XB-18号小班（一般用材林地）",
+      "species": "杉木",
+      "age": 24,
+      "area_ha": 44.6,
+      "volume_m3": 8595.9,
+      "slope_deg": 12.8,
+      "water_protection": false,
+      "adjacent": [
+        "XB-12",
+        "XB-17",
+        "XB-23",
+        "XB-24"
+      ]
+    },
+    {
+      "id": "XB-19",
+      "name": "青川林场XB-19号小班（水源保护带）",
+      "species": "杉木",
+      "age": 17,
+      "area_ha": 43.1,
+      "volume_m3": 6078.8,
+      "slope_deg": 8.8,
+      "water_protection": true,
+      "adjacent": [
+        "XB-13",
+        "XB-20"
+      ]
+    },
+    {
+      "id": "XB-20",
+      "name": "青川林场XB-20号小班（水源保护带）",
+      "species": "栎类",
+      "age": 37,
+      "area_ha": 18.1,
+      "volume_m3": 2417.7,
+      "slope_deg": 21.0,
+      "water_protection": true,
+      "adjacent": [
+        "XB-14",
+        "XB-19",
+        "XB-21"
+      ]
+    },
+    {
+      "id": "XB-21",
+      "name": "青川林场XB-21号小班（水源保护带）",
+      "species": "栎类",
+      "age": 15,
+      "area_ha": 37.7,
+      "volume_m3": 2364.7,
+      "slope_deg": 12.8,
+      "water_protection": true,
+      "adjacent": [
+        "XB-15",
+        "XB-20",
+        "XB-22"
+      ]
+    },
+    {
+      "id": "XB-22",
+      "name": "青川林场XB-22号小班（水源保护带）",
+      "species": "杉木",
+      "age": 28,
+      "area_ha": 49.4,
+      "volume_m3": 10072.8,
+      "slope_deg": 15.3,
+      "water_protection": true,
+      "adjacent": [
+        "XB-16",
+        "XB-21",
+        "XB-23"
+      ]
+    },
+    {
+      "id": "XB-23",
+      "name": "青川林场XB-23号小班（水源保护带）",
+      "species": "杉木",
+      "age": 26,
+      "area_ha": 36.2,
+      "volume_m3": 7167.6,
+      "slope_deg": 13.7,
+      "water_protection": true,
+      "adjacent": [
+        "XB-17",
+        "XB-18",
+        "XB-22",
+        "XB-24"
+      ]
+    },
+    {
+      "id": "XB-24",
+      "name": "青川林场XB-24号小班（水源保护带）",
+      "species": "栎类",
+      "age": 36,
+      "area_ha": 40.4,
+      "volume_m3": 5200.9,
+      "slope_deg": 10.0,
+      "water_protection": true,
+      "adjacent": [
+        "XB-18",
+        "XB-23"
+      ]
+    }
+  ],
+  "_meta": {
+    "seed": 20261206,
+    "total_area_ha": 883.7,
+    "total_volume_m3": 129102.1,
+    "water_stands": [
+      "XB-19",
+      "XB-20",
+      "XB-21",
+      "XB-22",
+      "XB-23",
+      "XB-24"
+    ],
+    "steep_stands": [
+      "XB-01",
+      "XB-02",
+      "XB-03",
+      "XB-04",
+      "XB-07"
+    ],
+    "note": "全部数据为虚构，仅用于采伐作业设计优化演示"
+  }
+}

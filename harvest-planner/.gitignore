@@ -1,0 +1,19 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# .NET
+csharp/**/bin/
+csharp/**/obj/
+*.user
+
+# 临时 / 诊断
+python/diag*.py
+/tmp/
+*.log
+
+# 保留 outputs/ 下的演示产物（plan_result.json、CSV、报告）作为交付物

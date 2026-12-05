@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青川林场 · 采伐作业设计服务</title>
+<style>
+  :root{
+    --bg:#eef3ee; --panel:#ffffff; --panel-2:#f7faf7; --ink:#1e2c23; --muted:#5d6d61;
+    --line:#d7e1d8; --green:#2f6b4f; --green-deep:#1c4a35; --green-soft:#e3efe7;
+    --thin:#d99a2b; --sel:#2a9d8f; --cc:#2f6b4f; --none:#e8ede8;
+    --danger:#b3402e; --danger-soft:#fbeae6; --ok:#2e7d4f; --ok-soft:#e4f2e8;
+    --warn:#9a6b12; --warn-soft:#faf0dc; --shadow:0 1px 3px rgba(20,40,28,.08),0 4px 18px rgba(20,40,28,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121d17; --panel:#1b2a21; --panel-2:#22332a; --ink:#e7f0e9; --muted:#9db5a5;
+      --line:#35493d; --green:#5fae86; --green-deep:#8fd0ac; --green-soft:#24382d;
+      --thin:#e3b357; --sel:#5cc6b8; --cc:#5fae86; --none:#2a3a30;
+      --danger:#e88a78; --danger-soft:#3d241f; --ok:#7cc79a; --ok-soft:#22382c;
+      --warn:#e0b363; --warn-soft:#3a301c; --shadow:0 1px 3px rgba(0,0,0,.4),0 6px 22px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink);
+    padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  }
+  .wrap{max-width:1280px;margin:0 auto}
+  header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:14px}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .logo{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,var(--green),var(--green-deep));display:grid;place-items:center;color:#fff;font-size:22px;flex:none;box-shadow:var(--shadow)}
+  h1{font-size:20px;margin:0;letter-spacing:.5px}
+  .subtitle{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12.5px;border:1px solid var(--line);background:var(--panel);color:var(--muted)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+  .badge.ok .dot{background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
+  .badge.bad .dot{background:var(--danger);box-shadow:0 0 0 3px var(--danger-soft)}
+  .spacer{flex:1}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px;margin-bottom:16px;min-width:0}
+  .card h2{font-size:15.5px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  .card h2 .tag{font-size:11.5px;font-weight:500;color:var(--muted);border:1px solid var(--line);padding:2px 8px;border-radius:999px}
+  .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+  .field{display:flex;flex-direction:column;gap:4px;min-width:132px}
+  .field label{font-size:12px;color:var(--muted)}
+  .field input,.field select{
+    padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2);color:var(--ink);
+    font-size:14px;min-width:0;width:100%;
+  }
+  .field input:focus,.field select:focus{outline:2px solid var(--green);outline-offset:0;border-color:var(--green)}
+  .field.check{flex-direction:row;align-items:center;gap:7px;padding-bottom:9px;min-width:auto}
+  .field.check input{width:16px;height:16px;accent-color:var(--green)}
+  button.btn{
+    appearance:none;border:1px solid var(--green);background:var(--green);color:#fff;font-size:14px;font-weight:600;
+    padding:9px 18px;border-radius:10px;cursor:pointer;transition:transform .05s ease,opacity .2s;white-space:nowrap;
+  }
+  button.btn:hover{filter:brightness(1.06)}
+  button.btn:active{transform:translateY(1px)}
+  button.btn:disabled{opacity:.55;cursor:not-allowed}
+  button.btn.ghost{background:var(--panel);color:var(--green);}
+  button.btn.sm{padding:6px 12px;font-size:12.5px;border-radius:8px;font-weight:500}
+  .busy{display:none;align-items:center;gap:10px;color:var(--warn);font-size:13px;margin-top:12px}
+  .busy.on{display:flex}
+  .spinner{width:16px;height:16px;border:2.5px solid var(--warn-soft);border-top-color:var(--warn);border-radius:50%;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .alert{display:none;margin-top:12px;padding:10px 13px;border-radius:10px;font-size:13px;border:1px solid}
+  .alert.show{display:block}
+  .alert.err{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}
+  .alert.info{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;font-size:12.8px;min-width:860px}
+  th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+  th{background:var(--panel-2);color:var(--muted);font-weight:600;position:sticky;top:0;z-index:1}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:var(--green-soft)}
+  td input,td select{width:100%;min-width:74px;padding:5px 7px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink);font-size:12.8px}
+  td input.f-id{min-width:64px;font-weight:700;color:var(--green-deep);background:transparent;border:none;padding:5px 2px}
+  .adj{color:var(--muted);font-size:11.5px;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+  .water-yes{color:var(--sel);font-weight:700}
+  .grid-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+  .metric{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-width:0}
+  .metric .k{font-size:12px;color:var(--muted)}
+  .metric .v{font-size:21px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+  .metric .u{font-size:12px;color:var(--muted);font-weight:400;margin-left:2px}
+  .metric.accent .v{color:var(--green)}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .tab{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;font-size:13.5px;font-weight:600}
+  .tab.active{background:var(--green);border-color:var(--green);color:#fff}
+  .checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .check-chip{display:inline-flex;gap:7px;align-items:center;padding:6px 12px;border-radius:999px;font-size:12.5px;border:1px solid}
+  .check-chip.pass{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+  .check-chip.fail{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}
+  .check-chip .detail{color:var(--muted);font-weight:400}
+  .charts{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:980px){.charts.two{grid-template-columns:1fr 1fr}}
+  .chart-box{border:1px solid var(--line);border-radius:12px;padding:10px 12px 6px;background:var(--panel-2);min-width:0}
+  .chart-box h3{font-size:13px;margin:2px 0 6px;color:var(--muted);font-weight:600}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:2px 0 4px}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  svg{display:block;width:100%;height:auto}
+  .pareto-point{cursor:pointer;transition:r .12s}
+  .pareto-point:hover{stroke:var(--ink);stroke-width:1.5}
+  .pareto-point.selected{stroke:var(--ink);stroke-width:2.5}
+  .matrix-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+  table.matrix{min-width:980px;font-size:11.8px}
+  table.matrix th,table.matrix td{padding:4px 5px;text-align:center}
+  table.matrix th.sticky-id,table.matrix td.sticky-id{position:sticky;left:0;background:var(--panel);z-index:2;text-align:left;min-width:86px}
+  table.matrix th.sticky-id{background:var(--panel-2);z-index:3}
+  .cell{display:inline-grid;place-items:center;width:34px;height:26px;border-radius:6px;font-weight:700;font-size:11px;cursor:default}
+  .cell.none{background:var(--none);color:var(--muted);font-weight:400}
+  .cell.thinning{background:var(--thin);color:#3a2a05}
+  .cell.selective{background:var(--sel);color:#06302b}
+  .cell.clearcut{background:var(--cc);color:#fff}
+  .path-cell{text-align:left!important;white-space:normal;min-width:190px;color:var(--muted);font-size:11.5px}
+  .warn-list{margin:6px 0 0;padding-left:20px;color:var(--warn);font-size:13px}
+  .warn-list li{margin:4px 0}
+  .muted{color:var(--muted);font-size:12.5px}
+  .hidden{display:none!important}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:18px;line-height:1.7}
+  .num{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">🌲</div>
+      <div>
+        <h1>林场采伐作业设计服务</h1>
+        <div class="subtitle">C# 服务 + Python MILP 优化模块 · 未来十年分年采伐安排 · 数据为虚构演示</div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <span class="badge" id="healthBadge"><span class="dot"></span><span id="healthText">正在检查 Python 求解器…</span></span>
+  </header>
+
+  <!-- 1. 录入与参数 -->
+  <section class="card">
+    <h2>① 技术员录入与规划参数 <span class="tag">小班树种 / 林龄 / 蓄积 / 坡度</span></h2>
+    <div class="controls">
+      <div class="field">
+        <label for="inQuota">年度采伐限额 (m³/年)</label>
+        <input id="inQuota" type="number" min="1000" step="100" value="11000">
+      </div>
+      <div class="field">
+        <label for="inSteep">陡坡禁止皆伐阈值 (°)</label>
+        <input id="inSteep" type="number" min="15" max="45" step="0.5" value="25">
+      </div>
+      <div class="field">
+        <label for="inMinHarvest">十年最低采伐完成率</label>
+        <select id="inMinHarvest">
+          <option value="0">不设下限</option>
+          <option value="0.5" selected>≥ 限额总量 50%（推荐）</option>
+          <option value="0.6">≥ 限额总量 60%</option>
+          <option value="0.7">≥ 限额总量 70%</option>
+        </select>
+      </div>
+      <label class="field check"><input type="checkbox" id="inAutoRun" checked> 载入后自动求解</label>
+      <button class="btn ghost" id="btnSample" type="button">↺ 载入虚构数据</button>
+      <button class="btn" id="btnRun" type="button">▶ 运行优化（Pareto 扫描）</button>
+    </div>
+    <div class="busy" id="busyBox"><span class="spinner"></span><span id="busyText">Python 优化模块求解中（加权扫描约 6–8 个 MILP，通常 1 分钟内）… 已用时 <b id="busyTime">0</b>s</span></div>
+    <div class="alert err" id="errorBox"></div>
+    <div class="alert info" id="infoBox"></div>
+  </section>
+
+  <!-- 2. 小班录入表 -->
+  <section class="card">
+    <h2>② 小班调查数据 <span class="tag" id="standCountTag">24 个小班 · 邻接关系来自林场 GIS</span></h2>
+    <div class="table-wrap">
+      <table id="standTable">
+        <thead><tr>
+          <th>小班</th><th>树种</th><th>林龄</th><th>面积(ha)</th><th>蓄积(m³)</th>
+          <th>坡度(°)</th><th>水源保护带</th><th>相邻小班</th>
+        </tr></thead>
+        <tbody id="standBody"></tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-bottom:0;margin-top:8px">可直接修改任意单元格后运行；邻接关系、树种经营参数（主伐龄 / 郁闭年限 / 价格成本）随虚构数据集提供。陡坡（≥阈值）或水源保护带小班只生成择伐 / 抚育路径，不生成皆伐路径。</p>
+  </section>
+
+  <!-- 3. 结果 -->
+  <section id="resultSection" class="hidden">
+    <div class="card">
+      <h2>③ 推荐方案与权衡 <span class="tag" id="planLabel"></span></h2>
+      <div class="tabs" id="presetTabs">
+        <button class="tab" data-preset="balanced" type="button">⭐ 均衡推荐</button>
+        <button class="tab" data-preset="profit" type="button">收益优先</button>
+        <button class="tab" data-preset="stable" type="button">平稳优先</button>
+      </div>
+      <div class="grid-cards" id="metricCards"></div>
+      <div class="checks" id="checkChips"></div>
+      <p class="muted" id="solveMeta" style="margin:10px 0 0"></p>
+    </div>
+
+    <div class="card">
+      <h2>④ 收益—蓄积平稳权衡前沿 <span class="tag">点击图上点位查看对应完整方案</span></h2>
+      <div class="chart-box"><h3>横轴：年度采伐波动合计 Σ|ΔH|（m³，越小越平稳）　纵轴：十年总净收益（万元）</h3><div id="paretoChart"></div></div>
+    </div>
+
+    <div class="card">
+      <h2>⑤ 分年度安排</h2>
+      <div class="charts two">
+        <div class="chart-box">
+          <h3>分年采伐蓄积（按作业类型堆叠）与年度限额</h3>
+          <div class="legend">
+            <span><i style="background:var(--thin)"></i>抚育间伐</span>
+            <span><i style="background:var(--sel)"></i>择伐</span>
+            <span><i style="background:var(--cc)"></i>皆伐</span>
+            <span><i style="background:var(--danger);height:2px;border-radius:0"></i>年度限额</span>
+          </div>
+          <div id="annualBarChart"></div>
+        </div>
+        <div class="chart-box">
+          <h3>全场年末总蓄积轨迹（m³）</h3>
+          <div id="stockChart"></div>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-top:14px">
+        <table id="annualTable" style="min-width:980px">
+          <thead><tr>
+            <th>年份</th><th>采伐m³</th><th>限额m³</th><th>限额使用</th><th>净收益(万元)</th>
+            <th>年末蓄积m³</th><th>间伐m³</th><th>择伐m³</th><th>皆伐m³</th><th>皆伐小班</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>⑥ 小班 × 年份 作业矩阵 <span class="tag">色块为当年作业，悬停看明细</span></h2>
+      <div class="matrix-wrap">
+        <table class="matrix" id="matrixTable">
+          <thead id="matrixHead"></thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>⑦ 小班作业设计明细</h2>
+      <div class="table-wrap">
+        <table id="standPlanTable" style="min-width:1080px">
+          <thead><tr>
+            <th>小班</th><th>树种</th><th>林龄</th><th>面积</th><th>坡度</th><th>立地限制</th>
+            <th>作业类型</th><th>皆伐年</th><th>经营路径</th><th>十年采伐m³</th><th>净收益(万元)</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <ul class="warn-list" id="warnList"></ul>
+    </div>
+  </section>
+
+  <footer>
+    约束：年度限额 · 陡坡/水源带仅择伐 · 主伐龄 · 相邻皆伐更新郁闭等待 · 年际平稳 · 收益/平稳多目标权衡<br>
+    本页面与 Python 模块、C# 服务均为本地演示系统；全部林分与经济参数为虚构，落地须以真实二类调查数据与当地采伐规程校准。
+  </footer>
+</div>
+
+<script>
+"use strict";
+const STATE = { sample:null, result:null, plan:null, paretoIndex:-1, busy:false, timer:null, t0:0 };
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const fmt = (x,d=0)=> (x==null||isNaN(x))?"—":Number(x).toLocaleString("zh-CN",{maximumFractionDigits:d,minimumFractionDigits:d});
+const clone = o => JSON.parse(JSON.stringify(o));
+
+/* ---------------- SVG helpers ---------------- */
+const SVGNS="http://www.w3.org/2000/svg";
+function svgEl(name,attrs={},parent){
+  const n=document.createElementNS(SVGNS,name);
+  for(const [k,v] of Object.entries(attrs)) n.setAttribute(k,v);
+  if(parent) parent.appendChild(n);
+  return n;
+}
+function svgText(parent,x,y,text,attrs={}){
+  const t=svgEl("text",{x,y,...attrs},parent); t.textContent=text; return t;
+}
+
+/* ---------------- 录入表 ---------------- */
+function renderInputTable(data){
+  const tb=$("#standBody"); tb.innerHTML="";
+  const speciesKeys=Object.keys(data.species||{});
+  for(const s of data.stands){
+    const tr=document.createElement("tr"); tr.dataset.id=s.id;
+    const spOpts=speciesKeys.map(k=>`<option value="${k}" ${k===s.species?"selected":""}>${k}</option>`).join("");
+    tr.innerHTML=`
+      <td><input class="f-id" value="${s.id}" readonly tabindex="-1" aria-label="小班ID"></td>
+      <td><select class="f-species" aria-label="树种">${spOpts}</select></td>
+      <td><input class="f-age num" type="number" min="0" max="200" value="${s.age}"></td>
+      <td><input class="f-area num" type="number" min="0" step="0.1" value="${s.area_ha}"></td>
+      <td><input class="f-volume num" type="number" min="0" step="1" value="${s.volume_m3}"></td>
+      <td><input class="f-slope num" type="number" min="0" max="60" step="0.1" value="${s.slope_deg}"></td>
+      <td style="text-align:center"><input class="f-water" type="checkbox" ${s.water_protection?"checked":""} aria-label="水源保护带"></td>
+      <td><div class="adj" title="${(s.adjacent||[]).join(", ")}">${(s.adjacent||[]).join("、")}</div></td>`;
+    tb.appendChild(tr);
+  }
+  $("#standCountTag").textContent=`${data.stands.length} 个小班 · 邻接关系来自林场 GIS`;
+}
+function applyParams(data){
+  $("#inQuota").value=data.annual_quota_m3 ?? 11000;
+  $("#inSteep").value=data.steep_slope_deg ?? 25;
+  $("#inMinHarvest").value=String(data.min_total_harvest_ratio ?? 0);
+}
+function collectRequest(){
+  const req=clone(STATE.sample);
+  req.mode="balanced";
+  req.annual_quota_m3=Number($("#inQuota").value)||11000;
+  req.steep_slope_deg=Number($("#inSteep").value)||25;
+  req.min_total_harvest_ratio=Number($("#inMinHarvest").value)||0;
+  for(const tr of $$("#standBody tr")){
+    const id=tr.dataset.id;
+    const s=req.stands.find(x=>x.id===id); if(!s) continue;
+    s.species=$(".f-species",tr).value;
+    s.age=Number($(".f-age",tr).value)||0;
+    s.area_ha=Number($(".f-area",tr).value)||0;
+    s.volume_m3=Number($(".f-volume",tr).value)||0;
+    s.slope_deg=Number($(".f-slope",tr).value)||0;
+    s.water_protection=$(".f-water",tr).checked;
+  }
+  return req;
+}
+
+/* ---------------- API ---------------- */
+async function checkHealth(){
+  try{
+    const r=await fetch("/api/health"); const d=await r.json();
+    const badge=$("#healthBadge"), txt=$("#healthText");
+    if(d.ok){ badge.className="badge ok"; txt.textContent=`Python 求解器就绪 · ${d.solver||"HiGHS"} · SciPy ${d.scipy_version||""}`; }
+    else { badge.className="badge bad"; txt.textContent="Python 求解器不可用："+(d.error||""); }
+  }catch(e){ $("#healthBadge").className="badge bad"; $("#healthText").textContent="C# 服务健康检查失败"; }
+}
+async function loadSample(){
+  const r=await fetch("/api/sample"); if(!r.ok) throw new Error("样例数据加载失败 HTTP "+r.status);
+  STATE.sample=await r.json();
+  renderInputTable(STATE.sample); applyParams(STATE.sample);
+}
+function showError(msg){ const b=$("#errorBox"); b.textContent="❌ "+msg; b.classList.add("show"); }
+function clearAlerts(){ $("#errorBox").classList.remove("show"); $("#infoBox").classList.remove("show"); }
+function setBusy(on){
+  STATE.busy=on; $("#btnRun").disabled=on; $("#btnSample").disabled=on;
+  $("#busyBox").classList.toggle("on",on);
+  if(on){ STATE.t0=Date.now(); $("#busyTime").textContent="0";
+    STATE.timer=setInterval(()=>{ $("#busyTime").textContent=Math.round((Date.now()-STATE.t0)/1000); },500);
+  } else { clearInterval(STATE.timer); }
+}
+async function runPlan(){
+  clearAlerts();
+  if(!STATE.sample){ try{ await loadSample(); }catch(e){ showError(e.message); return; } }
+  if(!$("#standBody tr").length){ showError("没有可优化的小班数据"); return; }
+  setBusy(true);
+  try{
+    const resp=await fetch("/api/plan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(collectRequest())});
+    const text=await resp.text();
+    let data; try{ data=JSON.parse(text); }catch{ throw new Error(`服务返回非 JSON（HTTP ${resp.status}）：${text.slice(0,300)}`); }
+    if(!resp.ok || data.ok===false){ throw new Error(data.error||(`优化请求失败 HTTP ${resp.status}`)); }
+    STATE.result=data; STATE.paretoIndex=-1;
+    $("#resultSection").classList.remove("hidden");
+    selectPlan(data.plan);
+    renderPareto();
+    $("#resultSection").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(e){ showError("优化失败："+e.message); }
+  finally{ setBusy(false); }
+}
+
+/* ---------------- 方案渲染 ---------------- */
+function selectPlan(plan){
+  STATE.plan=plan;
+  renderMetrics(plan); renderChecks(plan); renderAnnualBar(plan); renderStock(plan);
+  renderAnnualTable(plan); renderMatrix(plan); renderStandPlans(plan); renderWarnings(plan);
+  $("#planLabel").textContent=`${plan.label||plan.mode} · 求解 ${plan.solve_status} · ${plan.solve_seconds}s`;
+  syncTabs(plan); highlightPareto(plan);
+}
+function renderMetrics(p){
+  const s=p.summary;
+  const cards=[
+    ["十年总净收益",fmt(s.total_net_revenue_wan,1),"万元",true],
+    ["十年总采伐",fmt(s.total_harvest_m3),"m³",false],
+    ["限额使用率",(s.ten_year_quota_usage_ratio*100).toFixed(1)+"%",`限额总量 ${fmt(s.quota_total_m3)} m³`,false],
+    ["年波动合计 Σ|ΔH|",fmt(s.annual_churn_m3),"m³",true],
+    ["最大年际摆动",fmt(s.max_year_swing_m3),"m³",false],
+    ["最低蓄积比",(s.min_stock_ratio*100).toFixed(1)+"%","相对期初",false],
+    ["作业小班",`${s.stands_treated}/${s.stands_total}`,"",false],
+    ["皆伐 / 间伐 / 择伐",`${s.clearcut_stands} / ${s.thinning_stands} / ${s.selective_stands}`,"个",false],
+  ];
+  $("#metricCards").innerHTML=cards.map(([k,v,u,acc])=>
+    `<div class="metric ${acc?"accent":""}"><div class="k">${k}</div><div class="v num">${v}${u?`<span class="u">${u}</span>`:""}</div></div>`).join("");
+  $("#solveMeta").textContent=`模型：${STATE.result?.model_stats?.path_count??"?"} 条候选路径 · ${STATE.result?.model_stats?.binary_variables??"?"} 个 0/1 变量 · ${STATE.result?.model_stats?.constraint_rows??"?"} 约束行 · ${STATE.result?.model_stats?.adjacency_edges??"?"} 条邻接边 / ${STATE.result?.model_stats?.adjacency_conflict_rows??"?"} 郁闭等待冲突行 · 扫描总耗时 ${STATE.result?.model_stats?.elapsed_seconds_total??"?"}s`;
+}
+function renderChecks(p){
+  $("#checkChips").innerHTML=(p.constraint_checks||[]).map(c=>
+    `<span class="check-chip ${c.passed?"pass":"fail"}" title="${c.detail.replace(/"/g,"&quot;")}">${c.passed?"✅":"❌"} ${c.name} <span class="detail">— ${c.detail.length>46?c.detail.slice(0,46)+"…":c.detail}</span></span>`).join("");
+}
+function renderWarnings(p){
+  const ws=[...(STATE.result?.warnings||[])];
+  $("#warnList").innerHTML=ws.map(w=>`<li>${w}</li>`).join("");
+}
+function renderAnnualTable(p){
+  $("#annualTable tbody").innerHTML=p.annual.map(r=>`
+    <tr>
+      <td><b>${r.year}</b></td>
+      <td class="num">${fmt(r.harvest_m3)}</td>
+      <td class="num muted">${fmt(r.quota_m3)}</td>
+      <td class="num">${(r.quota_usage_ratio*100).toFixed(0)}%</td>
+      <td class="num">${fmt(r.revenue_wan,1)}</td>
+      <td class="num">${fmt(r.stock_end_m3)}</td>
+      <td class="num" style="color:var(--thin)">${fmt(r.thinning_m3)}</td>
+      <td class="num" style="color:var(--sel)">${fmt(r.selective_m3)}</td>
+      <td class="num" style="color:var(--cc)">${fmt(r.clearcut_m3)}</td>
+      <td class="num">${r.clearcut_count}</td>
+    </tr>`).join("");
+}
+function opCellClass(op){ return op==="none"?"none":op; }
+function opShort(op){ return {none:"·",thinning:"间",selective:"择",clearcut:"皆"}[op]||"·"; }
+function renderMatrix(p){
+  const years=p.years;
+  $("#matrixHead").innerHTML=`<tr><th class="sticky-id">小班</th>${years.map(y=>`<th>${y}</th>`).join("")}<th>经营路径 / 收益</th></tr>`;
+  $("#matrixBody").innerHTML=p.stand_plans.map(sp=>{
+    const cells=sp.yearly.map(y=>{
+      const title=`${y.year} · ${y.op_cn}${y.intensity?` ${(y.intensity*100).toFixed(0)}%`:""} · 采伐 ${fmt(y.harvest_m3,1)} m³ · 年末蓄积 ${fmt(y.stock_end_m3)} m³`;
+      return `<td><span class="cell ${opCellClass(y.op)}" title="${title}">${opShort(y.op)}</span></td>`;
+    }).join("");
+    return `<tr>
+      <td class="sticky-id"><b>${sp.stand_id}</b><br><span class="muted" style="font-size:10.5px">${sp.species} · ${sp.age}龄</span></td>
+      ${cells}
+      <td class="path-cell" title="${sp.path_label}">${sp.path_label}<br><b class="num" style="color:var(--green)">${fmt(sp.revenue_wan,1)} 万元</b></td>
+    </tr>`;
+  }).join("");
+}
+function renderStandPlans(p){
+  $("#standPlanTable tbody").innerHTML=p.stand_plans.map(sp=>{
+    const restrict=sp.restricted_site?`<span class="water-yes">${sp.water_protection?"水源带":"陡坡"}</span>`:`<span class="muted">一般</span>`;
+    return `<tr>
+      <td><b>${sp.stand_id}</b></td><td>${sp.species}</td><td class="num">${sp.age}</td>
+      <td class="num">${fmt(sp.area_ha,1)}</td><td class="num">${fmt(sp.slope_deg,1)}</td><td>${restrict}</td>
+      <td>${sp.operation_cn}</td><td class="num">${sp.cc_year??"—"}</td>
+      <td style="white-space:normal;min-width:220px">${sp.path_label}</td>
+      <td class="num">${fmt(sp.harvest_total_m3)}</td><td class="num"><b>${fmt(sp.revenue_wan,1)}</b></td>
+    </tr>`;
+  }).join("");
+}
+function syncTabs(p){
+  const label=(p.label||"");
+  let active="";
+  if(/收益优先/.test(label)) active="profit";
+  else if(/平稳|波动最小/.test(label)) active="stable";
+  else if(/均衡|膝点/.test(label)) active="balanced";
+  $$("#presetTabs .tab").forEach(t=>t.classList.toggle("active",t.dataset.preset===active));
+}
+function findFrontierIndex(p){
+  const c=p.summary.annual_churn_m3, r=p.summary.total_net_revenue_wan;
+  let best=-1,bd=1e18;
+  (STATE.result?.frontier||[]).forEach((f,i)=>{
+    const d=Math.abs(f.annual_churn_m3-c)+Math.abs(f.total_net_revenue_wan-r)/20;
+    if(d<bd){bd=d;best=i;}
+  });
+  return bd<5?best:-1;
+}
+function highlightPareto(p){
+  STATE.paretoIndex=findFrontierIndex(p);
+  $$("#paretoChart .pareto-point").forEach((c,i)=>c.classList.toggle("selected",i===STATE.paretoIndex));
+}
+
+/* ---------------- Pareto 散点图 ---------------- */
+function renderPareto(){
+  const box=$("#paretoChart"); box.innerHTML="";
+  const pts=STATE.result.frontier||[];
+  if(!pts.length) return;
+  const W=860,H=400,m={l:72,r:24,t:18,b:52};
+  const iw=W-m.l-m.r, ih=H-m.t-m.b;
+  const cx=v=>m.l+(v-xMin)/(xMax-xMin)*iw;
+  const cy=v=>m.t+ih-(v-yMin)/(yMax-yMin)*ih;
+  const xVals=pts.map(p=>p.annual_churn_m3), yVals=pts.map(p=>p.total_net_revenue_wan);
+  let xMin=Math.min(...xVals),xMax=Math.max(...xVals);
+  let yMin=Math.min(...yVals),yMax=Math.max(...yVals);
+  const xPad=Math.max((xMax-xMin)*0.12,50), yPad=Math.max((yMax-yMin)*0.25,20);
+  xMin=Math.max(0,xMin-xPad); xMax+=xPad; yMin-=yPad; yMax+=yPad;
+
+  const svg=svgEl("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"收益与波动权衡前沿"},box);
+  // grid + y ticks
+  const yTicks=5;
+  for(let i=0;i<=yTicks;i++){
+    const v=yMin+(yMax-yMin)*i/yTicks, y=cy(v);
+    svgEl("line",{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:"var(--line)","stroke-width":1,"stroke-dasharray":i===0?"0":"3 4"},svg);
+    svgText(svg,m.l-8,y+4,fmt(v,0),{"text-anchor":"end","font-size":11,fill:"var(--muted)"});
+  }
+  // x ticks
+  const xTicks=5;
+  for(let i=0;i<=xTicks;i++){
+    const v=xMin+(xMax-xMin)*i/xTicks, x=cx(v);
+    svgEl("line",{x1:x,x2:x,y1:m.t+ih,y2:m.t+ih+5,stroke:"var(--line)"},svg);
+    svgText(svg,x,m.t+ih+20,fmt(v,0),{"text-anchor":"middle","font-size":11,fill:"var(--muted)"});
+  }
+  // axes
+  svgEl("line",{x1:m.l,x2:m.l,y1:m.t,y2:m.t+ih,stroke:"var(--muted)","stroke-width":1.4},svg);
+  svgEl("line",{x1:m.l,x2:W-m.r,y1:m.t+ih,y2:m.t+ih,stroke:"var(--muted)","stroke-width":1.4},svg);
+  svgText(svg,m.l+iw/2,H-12,"年度采伐波动合计 Σ|ΔH| (m³) → 越右越不平稳",{"text-anchor":"middle","font-size":12.5,fill:"var(--ink)","font-weight":600});
+  svgText(svg,18,m.t+ih/2,"净收益 (万元)",{"text-anchor":"middle","font-size":12.5,fill:"var(--ink)","font-weight":600,transform:`rotate(-90 18 ${m.t+ih/2})`});
+
+  // polyline sorted by churn
+  const ordered=[...pts.keys()].sort((a,b)=>pts[a].annual_churn_m3-pts[b].annual_churn_m3);
+  svgEl("polyline",{points:ordered.map(i=>`${cx(pts[i].annual_churn_m3)},${cy(pts[i].total_net_revenue_wan)}`).join(" "),
+    fill:"none",stroke:"var(--green)","stroke-width":2,opacity:.55},svg);
+
+  pts.forEach((p,i)=>{
+    const x=cx(p.annual_churn_m3), y=cy(p.total_net_revenue_wan);
+    const g=svgEl("g",{},svg);
+    const selCls = i===STATE.paretoIndex ? " pareto-point selected" : " pareto-point";
+    const c=svgEl("circle",{cx:x,cy:y,r:8,fill:p.kind==="balanced"?"var(--thin)":"var(--green)",
+      stroke:"var(--panel)","stroke-width":2,class:selCls},g);
+    c.addEventListener("click",()=>{ STATE.paretoIndex=i; selectPlan(p.plan); renderPareto(); });
+    const tag=p.kind==="balanced"?"⭐均衡":({profit:"收益优先",stable:"平稳优先"}[p.kind]||p.label);
+    svgText(svg,x,y-14,tag,{"text-anchor":"middle","font-size":11.5,"font-weight":700,fill:"var(--ink)"});
+    svgText(svg,x,y+22,`${fmt(p.total_net_revenue_wan,0)}万 / ${fmt(p.annual_churn_m3,0)}`,
+      {"text-anchor":"middle","font-size":10.5,fill:"var(--muted)"});
+  });
+}
+
+/* ---------------- 年度堆叠柱状图 + 限额线 ---------------- */
+function renderAnnualBar(p){
+  const box=$("#annualBarChart"); box.innerHTML="";
+  const rows=p.annual, T=rows.length;
+  const W=640,H=340,m={l:56,r:14,t:16,b:40};
+  const iw=W-m.l-m.r, ih=H-m.t-m.b;
+  const q=p.summary.annual_quota_m3;
+  const maxV=Math.max(q,...rows.map(r=>r.harvest_m3))*1.08;
+  const cy=v=>m.t+ih-(v/maxV)*ih;
+  const slot=iw/T, bw=Math.min(34,slot*0.62);
+  const svg=svgEl("svg",{viewBox:`0 0 ${W} ${H}`},box);
+  for(let i=0;i<=4;i++){ const v=maxV*i/4,y=cy(v);
+    svgEl("line",{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:"var(--line)","stroke-width":1,"stroke-dasharray":i?"3 4":"0"},svg);
+    svgText(svg,m.l-7,y+4,fmt(v,0),{"text-anchor":"end","font-size":10.5,fill:"var(--muted)"});
+  }
+  // quota line
+  const qy=cy(q);
+  svgEl("line",{x1:m.l,x2:W-m.r,y1:qy,y2:qy,stroke:"var(--danger)","stroke-width":2,"stroke-dasharray":"7 5"},svg);
+  svgText(svg,W-m.r,qy-6,`限额 ${fmt(q)}`,{"text-anchor":"end","font-size":11,fill:"var(--danger)","font-weight":700});
+  const colors={thinning:"var(--thin)",selective:"var(--sel)",clearcut:"var(--cc)"};
+  rows.forEach((r,i)=>{
+    const x=m.l+slot*i+(slot-bw)/2;
+    let acc=0;
+    for(const op of ["thinning","selective","clearcut"]){
+      const v=r[op==="thinning"?"thinning_m3":op==="selective"?"selective_m3":"clearcut_m3"];
+      if(v<=0) continue;
+      const y0=cy(acc+v), h=cy(acc)-cy(acc+v);
+      svgEl("rect",{x,y:y0,width:bw,height:Math.max(h,0.5),fill:colors[op],rx:op==="clearcut"||true?2:0},svg);
+      acc+=v;
+    }
+    svgText(svg,x+bw/2,H-m.b+18,String(r.year),{"text-anchor":"middle","font-size":11,fill:"var(--ink)"});
+    if(r.clearcut_count>0) svgText(svg,x+bw/2,m.t+10,`皆${r.clearcut_count}`,{"text-anchor":"middle","font-size":10,fill:"var(--cc)","font-weight":700});
+  });
+  svgText(svg,m.l+iw/2,H-6,"年份",{"text-anchor":"middle","font-size":12,fill:"var(--muted)"});
+}
+
+/* ---------------- 蓄积轨迹图 ---------------- */
+function renderStock(p){
+  const box=$("#stockChart"); box.innerHTML="";
+  const rows=p.annual,T=rows.length;
+  const W=640,H=340,m={l:64,r:16,t:18,b:40};
+  const iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const s0=p.summary.initial_stock_m3;
+  const vals=[s0,...rows.map(r=>r.stock_end_m3)];
+  const yMin=Math.min(...vals)*0.92, yMax=Math.max(...vals)*1.03;
+  const cx=i=>m.l+iw*(i/(T));
+  const cy=v=>m.t+ih-((v-yMin)/(yMax-yMin))*ih;
+  const svg=svgEl("svg",{viewBox:`0 0 ${W} ${H}`},box);
+  for(let i=0;i<=4;i++){ const v=yMin+(yMax-yMin)*i/4,y=cy(v);
+    svgEl("line",{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:"var(--line)","stroke-dasharray":i?"3 4":"0"},svg);
+    svgText(svg,m.l-7,y+4,fmt(v/1000,0)+"k",{"text-anchor":"end","font-size":10.5,fill:"var(--muted)"});
+  }
+  // initial stock reference
+  svgEl("line",{x1:m.l,x2:W-m.r,y1:cy(s0),y2:cy(s0),stroke:"var(--muted)","stroke-width":1.4,"stroke-dasharray":"6 5"},svg);
+  svgText(svg,W-m.r,cy(s0)-6,`期初 ${fmt(s0)}`,{"text-anchor":"end","font-size":11,fill:"var(--muted)"});
+  const pts=vals.map((v,i)=>`${cx(i)},${cy(v)}`).join(" ");
+  svgEl("polygon",{points:`${m.l},${m.t+ih} ${pts} ${m.l+iw},${m.t+ih}`,fill:"var(--green)",opacity:.12},svg);
+  svgEl("polyline",{points:pts,fill:"none",stroke:"var(--green)","stroke-width":2.4},svg);
+  vals.forEach((v,i)=>{ svgEl("circle",{cx:cx(i),cy:cy(v),r:3.6,fill:"var(--panel)",stroke:"var(--green)","stroke-width":2},svg); });
+  rows.forEach((r,i)=>svgText(svg,cx(i+1),H-m.b+18,String(r.year),{"text-anchor":"middle","font-size":11,fill:"var(--ink)"}));
+  svgText(svg,m.l+iw/2,H-6,"年份（点为各年末）",{"text-anchor":"middle","font-size":12,fill:"var(--muted)"});
+}
+
+/* ---------------- 事件绑定与启动 ---------------- */
+$("#btnRun").addEventListener("click",runPlan);
+$("#btnSample").addEventListener("click",async()=>{ clearAlerts(); try{ await loadSample(); $("#infoBox").textContent="已重新载入虚构数据，可修改后运行优化。"; $("#infoBox").classList.add("show"); }catch(e){ showError(e.message);} });
+$$("#presetTabs .tab").forEach(t=>t.addEventListener("click",()=>{
+  const mode=t.dataset.preset; const d=STATE.result?.presets?.[mode];
+  if(d){ selectPlan(d); renderPareto(); }
+}));
+
+(async function init(){
+  await checkHealth();
+  try{
+    await loadSample();
+    if($("#inAutoRun").checked){ await runPlan(); }
+  }catch(e){ showError("初始化载入样例数据失败："+e.message); }
+})();
+</script>
+</body>
+</html>
